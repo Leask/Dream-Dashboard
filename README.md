@@ -6,12 +6,39 @@ Terminal dashboard for real-time UniFi gateway throughput, latency, infrastructu
 
 ## Requirements
 
-- Node.js 18 or newer.
+- Node.js 22.19 or newer.
+- An HTTPS endpoint serving dashboard snapshots, or direct access to a UniFi console.
+
+## Read from a snapshot store
+
+Use the snapshot prefix as the API root. The dashboard uses unsigned HTTPS GET
+requests and requires no UniFi or S3 credentials in this mode.
+
+```console
+npm ci
+npm start -- --api-root=https://s3.example-tailnet.ts.net/dashboard-data
+```
+
+The store serves the UniFi JSON response at each original path under the prefix.
+
+- `/proxy/network/api/s/default/stat/health`
+- `/proxy/network/api/s/default/stat/device`
+- `/proxy/network/v2/api/site/default/clients/active`
+- `/proxy/network/api/s/default/stat/report/monthly.site`
+
+The collector publishes the monthly POST response at the last path so the dashboard
+can read it with GET. The dashboard polls every second and uses the health object's
+`Last-Modified` time for chart samples when available.
+
+## Connect directly to UniFi
+
+For direct access, the dashboard also requires:
+
 - A UniFi OS Console or Gateway running the Site Manager API.
 - A valid Site Manager API key stored in `config.json` at the project root.
 - Local network access to the UniFi gateway (the app will auto-discover the default gateway IP).
 
-## Configuration
+### Configuration
 
 Configuration values are merged in the following order (later sources override earlier ones):
 
@@ -39,17 +66,17 @@ Create or edit whichever file suits your workflow (local or `~/.dream-dashboard.
 CLI overrides use the same keys in kebab- or camel-case form. Examples:
 
 ```console
-npm start --api-key=YOUR_KEY --gateway=192.168.1.1
+npm start -- --api-key=YOUR_KEY --gateway=192.168.1.1
 node dashboard.mjs --site=prod --verify-ssl=true
 ```
 
-## Run via `npx`
+### Run via `npx`
 
 ```console
 npx dream-dashboard --api-key=YOUR_KEY
 ```
 
-## Install & Run
+### Install & Run
 
 ```console
 npm install
@@ -68,5 +95,5 @@ The dashboard polls the UniFi Network Application every second (mainly `/proxy/n
 ## Notes
 
 - Metrics and topology data are fetched with the UniFi Site Manager API (`/proxy/network/api/s/<site>/stat/health`, `/stat/device`, and `/clients/active`).
-- Self-signed certificates are accepted by default; set `verifySsl` to `true` to enforce TLS validation.
+- Direct mode accepts self-signed certificates by default. Set `verifySsl` to `true` to enforce TLS validation.
 - Ensure the API key has permissions to read health, device, and client information for the selected site.
