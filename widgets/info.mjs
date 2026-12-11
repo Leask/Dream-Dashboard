@@ -52,8 +52,9 @@ export const { layout, type, config, render } = {
     render: (status, instant) => {
         const last = getLastEntry(status);
         const usage = status?.info?.monthlyUsage;
+        const sourceLabel = status?.info?.snapshotMode ? 'Snapshot store' : 'Gateway';
         const lines = [
-            `**Gateway**: ${status?.info?.gateway || 'unknown'}`,
+            `**${sourceLabel}**: ${status?.info?.gateway || 'unknown'}`,
             `**Site**: ${status?.info?.site || 'default'}`,
             `**WAN Status**: ${status?.info?.wanStatus || 'unknown'}`,
             `**ISP**: ${status?.info?.isp || 'unknown'}`,

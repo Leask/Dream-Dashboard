@@ -9,7 +9,7 @@
     "dream-dashboard": "dashboard.mjs"
   },
   "engines": {
-    "node": ">=18.x"
+    "node": ">=22.19.0"
   },
   "scripts": {
     "start": "node --no-deprecation dashboard.mjs",
@@ -32,9 +32,9 @@
   },
   "dependencies": {
     "blessed": "^0.1.81",
-    "blessed-contrib": "^4.11.0",
-    "undici": "^7.16.0",
-    "utilitas": "^2001.1.148"
+    "blessed-contrib": "^4.11.1",
+    "undici": "^8.14.1",
+    "utilitas": "^2001.1.158"
   },
   "overrides": {
     "lodash": "^4.18.1",

@@ -26,6 +26,7 @@ const status = {
     devices: [],
     info: {
         gateway: config.gateway,
+        snapshotMode: Boolean(config.apiRoot),
         site: config.site,
         wanStatus: null,
         isp: null,
