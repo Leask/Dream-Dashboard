@@ -1,12 +1,14 @@
 import { axisTime } from '../lib/func.mjs';
 
+const label = 'Gateway Throughput (Mbps)';
+
 const asMbps = (bps = 0) => Number((bps / 1_000_000).toFixed(2));
 
 export const { layout, type, config, render } = {
     layout: [0, 3, 9, 9],
     type: 'line',
     config: {
-        label: 'Gateway Throughput (Mbps)',
+        label,
         showLegend: true,
         legend: { width: 18 },
         style: { text: 'green', baseline: 'black' },
@@ -21,6 +23,7 @@ export const { layout, type, config, render } = {
             download.push(asMbps(point.downloadBps));
             upload.push(asMbps(point.uploadBps));
         }
+        instant.setLabel(x.length ? `${label} | Latest ${x.at(-1)}` : label);
         if (!x.length) {
             instant.setData([
                 { title: 'Download', x: ['0'], y: [0], style: { line: 'cyan' } },

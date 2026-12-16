@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { render as renderInfo } from '../widgets/info.mjs';
 import { render as renderLogs } from '../widgets/logs.mjs';
+import { render as renderThroughput } from '../widgets/throughput.mjs';
 
 test('Events scrolls to the newest retained entry', () => {
     const time = new Date('2026-12-16T19:00:00Z');
@@ -34,4 +35,25 @@ test('Gateway shows the snapshot age near the top', (t) => {
     });
 
     assert.equal(markdown.split('\n')[1], '**Updated**: 8s ago');
+});
+
+test('Throughput title identifies the latest plotted sample', () => {
+    const metrics = [
+        { time: new Date(2026, 11, 16, 15, 51, 8), downloadBps: 1_000_000 },
+        { time: new Date(2026, 11, 16, 15, 54, 49), downloadBps: 2_000_000 },
+    ];
+    let label;
+    let series;
+    const chart = {
+        setLabel(value) { label = value; },
+        setData(value) { series = value; },
+    };
+
+    renderThroughput({ metrics }, chart);
+    assert.equal(label, 'Gateway Throughput (Mbps) | Latest 15:54:49');
+    assert.deepEqual(series[0].x, ['15:51:08', '15:54:49']);
+    assert.deepEqual(series[0].y, [1, 2]);
+
+    renderThroughput({ metrics: [] }, chart);
+    assert.equal(label, 'Gateway Throughput (Mbps)');
 });
