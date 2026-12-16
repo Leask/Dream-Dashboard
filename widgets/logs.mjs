@@ -19,6 +19,7 @@ export const { layout, type, config, render } = {
             .slice(-50);
         if (instant.setItems) {
             instant.setItems(items);
+            instant.scrollTo(items.length);
         } else {
             instant.clearItems?.();
             items.forEach(line => instant.log(line));

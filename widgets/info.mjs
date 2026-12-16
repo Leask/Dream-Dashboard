@@ -55,12 +55,12 @@ export const { layout, type, config, render } = {
         const sourceLabel = status?.info?.snapshotMode ? 'Snapshot store' : 'Gateway';
         const lines = [
             `**${sourceLabel}**: ${status?.info?.gateway || 'unknown'}`,
+            `**Updated**: ${formatAgo(last?.time)}`,
             `**Site**: ${status?.info?.site || 'default'}`,
             `**WAN Status**: ${status?.info?.wanStatus || 'unknown'}`,
             `**ISP**: ${status?.info?.isp || 'unknown'}`,
             `**WAN IP**: ${status?.info?.wanIp || 'unknown'}`,
             `**Uptime**: ${formatPercent(status?.info?.uptime)}`,
-            `**Updated**: ${last?.time ? last.time.toLocaleTimeString() : 'never'} (${formatAgo(last?.time)})`,
             `**Throughput ↓**: ${formatRate(last?.downloadBps)}`,
             `**Throughput ↑**: ${formatRate(last?.uploadBps)}`,
             `**Latency**: ${formatLatency(last?.latencyMs)}`,
